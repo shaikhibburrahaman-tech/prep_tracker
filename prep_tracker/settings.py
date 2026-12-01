@@ -75,14 +75,15 @@ WSGI_APPLICATION = "prep_tracker.wsgi.application"
 # ---------------------------------------------------------------
 # Database: SQLite (simple, no setup needed)
 # ---------------------------------------------------------------
+import os
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.mysql",
-        'NAME':os.environ.get('prep_tracker'),
-        'USER': os.environ.get('root'),
-        'PASSWORD': os.environ.get('HIBBUR'),
-        'HOST': os.environ.get('localhost'),
-        'PORT': os.environ.get('3306'),
+        'NAME':os.environ.get('DB_NAME','prep_tracker'),
+        'USER': os.environ.get('DB_USER','root'),
+        'PASSWORD': os.environ.get('DB_PASSWORD','HIBBUR'),
+        'HOST': os.environ.get('DB_HOST','localhost'),
+        'PORT': os.environ.get('DB_PORT','3306'),
     }
 }
 
