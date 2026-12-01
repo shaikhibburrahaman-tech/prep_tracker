@@ -107,7 +107,7 @@ USE_TZ = True
 # ---------------------------------------------------------------
 # Static files (CSS)
 # ---------------------------------------------------------------
-STATIC_URL = " static/"
+STATIC_URL = " /static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]   # where we keep our own CSS
 STATIC_ROOT = BASE_DIR / "staticfiles"     # where collectstatic copies files
 
