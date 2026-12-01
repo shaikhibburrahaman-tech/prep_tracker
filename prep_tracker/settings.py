@@ -78,11 +78,11 @@ WSGI_APPLICATION = "prep_tracker.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.mysql",
-        'NAME': 'prep_tracker',
-        'USER': 'root',
-        'PASSWORD': 'HIBBUR',
-        'HOST': 'localhost',
-        'PORT': '3306',
+        'NAME':os.environ.get('prep_tracker'),
+        'USER': os.environ.get('root'),
+        'PASSWORD': os.environ.get('HIBBUR'),
+        'HOST': os.environ.get('localhost'),
+        'PORT': os.environ.get('3306'),
     }
 }
 
