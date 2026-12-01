@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Final Report{% endblock %}
+
+{% block content %}
+<h1>Final Report</h1>
+
+<!-- Monthly summary -->
+<div class="summary">
+  <div class="summary-box"><span class="num">{{ total_days }}</span>Total days</div>
+  <div class="summary-box green"><span class="num">{{ green_days }}</span>Green days</div>
+  <div class="summary-box red"><span class="num">{{ red_days }}</span>Red days</div>
+  <div class="summary-box"><span class="num">{{ percent }}%</span>Completion</div>
+</div>
+
+<div class="card">
+  <!-- Previous / Next month -->
+  <div class="month-nav">
+    <a class="btn" href="?year={{ prev_year }}&month={{ prev_month }}">« Previous</a>
+    <h2>{{ month_name }} {{ year }}</h2>
+    <a class="btn" href="?year={{ next_year }}&month={{ next_month }}">Next »</a>
+  </div>
+
+  <!-- Calendar grid -->
+  <div class="calendar">
+    {% for name in weekday_names %}
+      <div class="weekday">{{ name }}</div>
+    {% endfor %}
+
+    {% for week in weeks %}
+      {% for cell in week %}
+        {% if cell %}
+          <a class="day {{ cell.status }}{% if cell.is_today %} today{% endif %}{% if cell.is_selected %} selected{% endif %}"
+             href="?year={{ year }}&month={{ month }}&day={{ cell.day }}">
+            <span class="day-number">{{ cell.day }}</span>
+            {% if cell.total %}<small>{{ cell.done }}/{{ cell.total }}</small>{% endif %}
+          </a>
+        {% else %}
+          <div class="day empty"></div>
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  </div>
+
+  <p class="legend">
+    <span class="dot green"></span> All done
+    <span class="dot red"></span> Not all done
+    <span class="dot grey"></span> No tasks
+  </p>
+</div>
+
+<!-- Tasks of the clicked day -->
+{% if selected %}
+  <div class="card">
+    <h3>Tasks on {{ selected|date:"l, d M Y" }}</h3>
+    <ul class="task-list">
+      {% for task in selected_tasks %}
+        <li class="task-item">
+          <span>{{ task.title }}</span>
+          {% if task.is_completed %}
+            <span class="badge badge-green">Done</span>
+          {% else %}
+            <span class="badge badge-red">Not done</span>
+          {% endif %}
+        </li>
+      {% empty %}
+        <li class="muted">No tasks on this day.</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+{% endblock %}

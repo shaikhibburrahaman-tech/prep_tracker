@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Today's Tasks{% endblock %}
+
+{% block content %}
+<h1>Today's Tasks</h1>
+<p class="muted">{{ today|date:"l, d F Y" }}</p>
+
+<!-- Progress -->
+<div class="card">
+  <p class="progress-text"><strong>{{ done }} / {{ total }}</strong> completed</p>
+  <div class="progress">
+    <div class="progress-bar" style="width: {{ percent }}%;"></div>
+  </div>
+  {% if all_done %}
+    <p class="success-msg">🎉 Great job, today is complete!</p>
+  {% endif %}
+</div>
+
+<!-- Task list with complete / undo buttons -->
+<div class="card">
+  <ul class="task-list">
+    {% for task in tasks %}
+      <li class="task-item">
+        <span class="{% if task.is_completed %}done{% endif %}">
+          {% if task.is_completed %}✅{% else %}⬜{% endif %} {{ task.title }}
+        </span>
+        <form method="post" action="{% url 'toggle_task' task.pk %}" class="inline-form">
+          {% csrf_token %}
+          {% if task.is_completed %}
+            <button type="submit" class="btn btn-small">Undo</button>
+          {% else %}
+            <button type="submit" class="btn btn-small btn-success">Mark complete</button>
+          {% endif %}
+        </form>
+      </li>
+    {% empty %}
+      <li class="muted">No tasks planned for today. <a href="{% url 'plan' %}">Plan some</a>.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

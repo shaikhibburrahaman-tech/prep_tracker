@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Create To-Do Plan{% endblock %}
+
+{% block content %}
+<h1>Create To-Do Plan</h1>
+
+<!-- Add task form -->
+<div class="card">
+  <h2>Add a task</h2>
+  <form method="post">
+    {% csrf_token %}  <!-- CSRF protection -->
+    {{ form.non_field_errors }}
+
+    <div class="form-row">
+      <label for="{{ form.title.id_for_label }}">Task title</label>
+      {{ form.title }}
+      {{ form.title.errors }}
+    </div>
+
+    <div class="form-grid">
+      <div class="form-row">
+        <label for="{{ form.date.id_for_label }}">{{ form.date.label }}</label>
+        {{ form.date }}
+        {{ form.date.errors }}
+      </div>
+      <div class="form-row">
+        <label for="{{ form.end_date.id_for_label }}">End date (optional)</label>
+        {{ form.end_date }}
+        {{ form.end_date.errors }}
+      </div>
+    </div>
+    <p class="hint">Fill the end date to add the same task for every day from the start date to the end date.</p>
+
+    <button type="submit" class="btn btn-primary">Add Task</button>
+  </form>
+</div>
+
+<!-- Upcoming tasks grouped by date -->
+<h2>Upcoming tasks</h2>
+{% for day, tasks in grouped.items %}
+  <div class="card">
+    <h3>{{ day|date:"l, d M Y" }}</h3>
+    <ul class="task-list">
+      {% for task in tasks %}
+        <li class="task-item">
+          <span class="{% if task.is_completed %}done{% endif %}">{{ task.title }}</span>
+          <span class="actions">
+            <a href="{% url 'edit_task' task.pk %}" class="btn btn-small">Edit</a>
+            <form method="post" action="{% url 'delete_task' task.pk %}"
+                  onsubmit="return confirm('Delete this task?');" class="inline-form">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-small btn-danger">Delete</button>
+            </form>
+          </span>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% empty %}
+  <p class="muted">No upcoming tasks yet. Add one above!</p>
+{% endfor %}
+{% endblock %}

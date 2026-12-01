@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Prep Tracker{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+  <!-- Navbar: Plan | Today | Report -->
+  <nav class="navbar">
+    <span class="brand">📘 Prep Tracker</span>
+    <div class="nav-links">
+      <a href="{% url 'plan' %}"   class="{% if request.resolver_match.url_name == 'plan' %}active{% endif %}">Plan</a>
+      <a href="{% url 'today' %}"  class="{% if request.resolver_match.url_name == 'today' %}active{% endif %}">Today</a>
+      <a href="{% url 'report' %}" class="{% if request.resolver_match.url_name == 'report' %}active{% endif %}">Report</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Django messages: "Task added", "Task deleted", ... -->
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+</body>
+</html>
